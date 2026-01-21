@@ -7,13 +7,10 @@ public class SoftwareEngineer {
     private String name;
     private String techStack;
 
-    public SoftwareEngineer() {
-    }
-
-    public SoftwareEngineer(String techStack, String name, Integer id) {
-        this.techStack = techStack;
-        this.name = name;
+    public SoftwareEngineer(Integer id, String name, String techStack) {
         this.id = id;
+        this.name = name;
+        this.techStack = techStack;
     }
 
     public Integer getId() {
