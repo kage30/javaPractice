@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${memo.title}">メモ詳細</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>メモ詳細</h1>
+        </header>
+
+        <div class="memo-detail">
+            <div class="detail-item">
+                <label>ID</label>
+                <p th:text="${memo.id}">1</p>
+            </div>
+
+            <div class="detail-item">
+                <label>タイトル</label>
+                <h2 th:text="${memo.title}">タイトル</h2>
+            </div>
+
+            <div class="detail-item">
+                <label>内容</label>
+                <p class="content" th:text="${memo.content}">内容</p>
+            </div>
+
+            <div class="detail-item">
+                <label>作成日時</label>
+                <p th:text="${#temporals.format(memo.createdAt, 'yyyy-MM-dd HH:mm:ss')}">2024-01-01 00:00:00</p>
+            </div>
+
+            <div class="detail-item">
+                <label>更新日時</label>
+                <p th:text="${#temporals.format(memo.updatedAt, 'yyyy-MM-dd HH:mm:ss')}">2024-01-01 00:00:00</p>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <a th:href="@{/{id}/edit(id=${memo.id})}" class="btn btn-primary">編集</a>
+            <form th:action="@{/{id}/delete(id=${memo.id})}" method="post" style="display: inline;">
+                <button type="submit" class="btn btn-danger" onclick="return confirm('本当に削除しますか？')">削除</button>
+            </form>
+            <a th:href="@{/}" class="btn btn-secondary">一覧に戻る</a>
+        </div>
+    </div>
+</body>
+</html>

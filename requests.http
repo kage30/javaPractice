@@ -1,14 +1,29 @@
-### GET request to example server
+### GET request to web UI
 GET http://localhost:8080
 
-###
-GET http://localhost:8080/api/v1/software-engineers
+### GET all memos (REST API)
+GET http://localhost:8080/api/v1/memos
 
-###
-POST http://localhost:8080/api/v1/software-engineers
+### GET memo by ID (REST API)
+GET http://localhost:8080/api/v1/memos/1
+
+### POST create new memo (REST API)
+POST http://localhost:8080/api/v1/memos
 Content-Type: application/json
 
 {
-  "name": "Jamila",
-  "techStack": "java, spring boot, spring"
+  "title": "Spring Boot学習メモ",
+  "content": "今日はThymeleafを使ってWebアプリケーションを作成"
 }
+
+### PUT update memo (REST API)
+PUT http://localhost:8080/api/v1/memos/1
+Content-Type: application/json
+
+{
+  "title": "Spring Boot学習メモ（更新）",
+  "content": "Thymeleafのテンプレートエンジンについて"
+}
+
+### DELETE memo (REST API)
+DELETE http://localhost:8080/api/v1/memos/1

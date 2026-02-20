@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${memo.id == null ? '新規メモ作成' : 'メモ編集'}">メモフォーム</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 th:text="${memo.id == null ? '新規メモ作成' : 'メモ編集'}">メモフォーム</h1>
+        </header>
+
+        <form th:action="${memo.id == null ? '/create' : '/' + memo.id + '/update'}"
+              th:object="${memo}"
+              method="post"
+              class="memo-form">
+
+            <div class="form-group">
+                <label for="title">タイトル</label>
+                <input type="text"
+                       id="title"
+                       name="title"
+                       th:field="*{title}"
+                       placeholder="メモのタイトルを入力"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="content">内容</label>
+                <textarea id="content"
+                          name="content"
+                          th:field="*{content}"
+                          rows="10"
+                          placeholder="メモの内容を入力"
+                          required></textarea>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                    <span th:text="${memo.id == null ? '作成' : '更新'}">送信</span>
+                </button>
+                <a th:href="@{/}" class="btn btn-secondary">キャンセル</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

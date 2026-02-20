@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>メモ帳</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>メモ帳</h1>
+            <a th:href="@{/new}" class="btn btn-primary">新規作成</a>
+        </header>
+
+        <div th:if="${memos.isEmpty()}" class="empty-message">
+            <p>メモがまだありません。新規作成ボタンから作成してください。</p>
+        </div>
+
+        <table th:if="${!memos.isEmpty()}">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>タイトル</th>
+                    <th>作成日時</th>
+                    <th>更新日時</th>
+                    <th>アクション</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="memo : ${memos}">
+                    <td th:text="${memo.id}">1</td>
+                    <td th:text="${memo.title}">タイトル</td>
+                    <td th:text="${#temporals.format(memo.createdAt, 'yyyy-MM-dd HH:mm')}">2024-01-01 00:00</td>
+                    <td th:text="${#temporals.format(memo.updatedAt, 'yyyy-MM-dd HH:mm')}">2024-01-01 00:00</td>
+                    <td class="actions">
+                        <a th:href="@{/{id}(id=${memo.id})}" class="btn btn-secondary">詳細</a>
+                        <a th:href="@{/{id}/edit(id=${memo.id})}" class="btn btn-secondary">編集</a>
+                        <form th:action="@{/{id}/delete(id=${memo.id})}" method="post" style="display: inline;">
+                            <button type="submit" class="btn btn-danger" onclick="return confirm('本当に削除しますか？')">削除</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
